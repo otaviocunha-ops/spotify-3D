@@ -17,8 +17,8 @@ const footerLinks = [
   { href: '/', label: 'Voltar ao site', icon: 'solar:arrow-left-linear' },
 ];
 
-// Link do arquivo ZIP de materiais do Spotify 3D (ou substitua por URL externa do Drive/S3)
-const courseFilesHref = '/downloads/spotify-3d-materiais.zip';
+// Link do arquivo ZIP de materiais do Spotify 3D (Google Drive)
+const courseFilesHref = 'https://drive.google.com/file/d/1ug9UzYacTwvIqWN25ScIgt8bz-laz858/view?usp=sharing';
 ---
 
 <header class="csb" data-course-sidebar aria-label="Navegação dos materiais">
@@ -61,7 +61,8 @@ const courseFilesHref = '/downloads/spotify-3d-materiais.zip';
           <a
             class="csb__footer-link csb__download"
             href={courseFilesHref}
-            download="spotify-3d-materiais.zip"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             <iconify-icon icon="solar:download-minimalistic-linear" width="16" height="16" aria-hidden="true"></iconify-icon>
             <span>Baixar arquivos</span>

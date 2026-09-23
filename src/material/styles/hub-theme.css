@@ -1,0 +1,316 @@
+/**
+ * Design system Hub Asimov (dark) — tokens extraídos de
+ * hub.asimov.academy/wp-content/themes/hubasimov/dist/css/app.css
+ * Remapeia --cd-* para o conteúdo do material-do-curso.
+ */
+
+.hub-theme.dark,
+.hub-theme {
+  /* —— Tokens Hub (.dark) —— */
+  --primary: 139, 189, 183;
+  --free: 243, 156, 18;
+  --bg-100: 21, 24, 30;
+  --bg-200: 14, 16, 18;
+  --bg-300: 36, 39, 41;
+  --bg-400: 18, 32, 33;
+  --editor-100: 40, 42, 54;
+  --editor-200: 24, 25, 34;
+  --text-100: 240, 243, 243;
+  --text-200: 177, 192, 195;
+  --text-inverse: 21, 24, 30;
+  --border-100: 36, 39, 41;
+  --success: 130, 243, 171;
+  --alert: 255, 254, 67;
+  --error: 255, 162, 162;
+  --bg: 14, 16, 20;
+  --bg-solid: #0e1014;
+
+  --surface: hsla(0, 0%, 100%, 0.05);
+  --surface-2: hsla(0, 0%, 100%, 0.05);
+  --surface-3: hsla(0, 0%, 100%, 0.08);
+  --line: hsla(0, 0%, 100%, 0.05);
+  --line-2: hsla(0, 0%, 100%, 0.1);
+  --line-3: hsla(0, 0%, 100%, 0.22);
+
+  --lm-text: 250, 250, 250;
+  --lm-text-dim: 180, 180, 180;
+  --lm-text-mute: 161, 161, 170;
+  --lm-text-mute2: 94, 234, 212;
+  --lm-text-disabled: 82, 82, 91;
+  --lm-text-copy: 224, 224, 224;
+  --lm-accent: 20, 184, 166;
+  --lm-accent-dark: 13, 148, 136;
+  --lm-accent-light: 45, 212, 191;
+  --lm-accent-glow: 94, 234, 212;
+  --lm-accent-dim: rgba(20, 184, 166, 0.15);
+  --lm-accent-line: rgba(20, 184, 166, 0.4);
+  --lm-accent-soft: rgba(20, 184, 166, 0.06);
+  --lm-cta: 252, 90, 19;
+  --lm-cta-hover: 224, 74, 10;
+  --lm-cta-dim: rgba(252, 90, 19, 0.15);
+  --lm-status-warn: oklch(0.82 0.14 95);
+  --lm-status-done: oklch(0.72 0.14 155);
+  --lm-status-danger: oklch(0.66 0.2 25);
+  --lm-on-accent: 5, 5, 5;
+
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-pill: 9999px;
+  --radius-btn: var(--radius-md);
+
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 15px 35px -10px rgba(20, 184, 166, 0.22);
+  --shadow-pop: 0 20px 40px rgba(0, 0, 0, 0.6);
+  --shadow-teal: 0 0 30px -15px rgba(20, 184, 166, 0.35);
+
+  --text: rgba(var(--lm-text));
+  --text-dim: rgba(var(--lm-text-dim));
+  --text-mute: rgba(var(--lm-text-mute));
+  --text-disabled: rgba(var(--lm-text-disabled));
+  --text-copy: rgba(var(--lm-text-copy));
+  --accent: rgba(var(--lm-accent));
+  --accent-dark: rgba(var(--lm-accent-dark));
+  --accent-light: rgba(var(--lm-accent-light));
+  --accent-glow: rgba(var(--lm-accent-glow));
+  --accent-dim: var(--lm-accent-dim);
+  --accent-line: var(--lm-accent-line);
+  --accent-soft: var(--lm-accent-soft);
+  --on-accent: rgba(var(--lm-on-accent));
+  --done: var(--lm-status-done);
+  --on-done: #0a1212;
+  --danger: var(--lm-status-danger);
+  --warn: var(--lm-status-warn);
+  --warn-dim: oklch(0.82 0.14 95 / 0.18);
+
+  --font-brand: 'Voltaire', ui-serif, Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Fira Code', 'Roboto Mono', ui-monospace, monospace;
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --ring: 0 0 0 2px rgba(var(--lm-accent), 0.4);
+  --ui-accent: rgba(var(--lm-accent));
+  --ui-accent-dark: rgba(var(--lm-accent-dark));
+  --ui-accent-light: rgba(var(--lm-accent-light));
+  --ui-accent-glow: rgba(var(--lm-accent-glow));
+  --hub-shell-max: 1280px;
+
+  /* —— Remapeamento do material-do-curso —— */
+  --cd-cream: var(--bg-solid);
+  --cd-cream-card: var(--surface-3);
+  --cd-coral: var(--ui-accent);
+  --cd-coral-dark-solid: var(--ui-accent-dark);
+  --cd-ink: var(--text);
+  --cd-ink-soft: var(--text-dim);
+  --cd-ink-muted: var(--text-mute);
+  --cd-line: var(--line-2);
+  --cd-hover: var(--surface-3);
+
+  --font-serif: var(--font-brand);
+
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  color-scheme: dark;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  line-height: 1.625;
+}
+
+.hub-theme.cd-page {
+  background: transparent;
+  color: var(--text);
+}
+
+.hub-theme.cd-page main {
+  color: var(--text);
+}
+
+.hub-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* —— app-bg (camada base Hub) —— */
+.app-bg {
+  background:
+    radial-gradient(ellipse 110% 78% at 30% -14%, rgba(184, 200, 232, 0.05), transparent 58%),
+    radial-gradient(
+      ellipse 95% 70% at 50% 116%,
+      color-mix(in srgb, var(--ui-accent, var(--accent)) 11%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(180deg, #12151b 0, rgb(var(--bg, 14, 16, 20)) 44%, #0b0d10 100%);
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  z-index: -2;
+}
+
+/* —— Aura (Unicorn Studio + overlays Hub) —— */
+.aura-bg[hidden] {
+  display: none !important;
+}
+
+.aura-bg {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  z-index: -1;
+}
+
+.aura-bg__unicorn {
+  height: 100%;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000);
+  mask-image: linear-gradient(180deg, #000 0, #000);
+  mix-blend-mode: screen;
+  position: absolute;
+  width: 100%;
+}
+
+.aura-bg__project {
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.aura-bg__project canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.aura-bg__hue-tint {
+  mix-blend-mode: hue;
+  opacity: 0.14;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.aura-bg__darken {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  background: var(--bg-solid);
+  opacity: var(--aura-darken, 0);
+}
+
+.aura-bg__accent-gradient {
+  --accent-overlay-top-tone: color-mix(
+    in srgb,
+    rgb(255 255 255 / var(--accent-overlay-top-lift, 0.06)),
+    color-mix(in srgb, var(--bg-solid) var(--accent-overlay-top-mix, 38%), #050505)
+  );
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--ui-accent-light) 72%, var(--bg-solid)) 0,
+    color-mix(in srgb, var(--ui-accent) 48%, var(--bg-solid)) var(--accent-overlay-glow-mid-1, 22vh),
+    color-mix(in srgb, var(--ui-accent-dark) 22%, var(--accent-overlay-top-tone, var(--bg-solid)))
+      var(--accent-overlay-glow-mid-2, 42vh),
+    var(--accent-overlay-top-tone, var(--bg-solid)) var(--accent-overlay-glow-fade-end, 60vh),
+    var(--accent-overlay-top-tone, var(--bg-solid)) 100%
+  );
+  inset: 0;
+  opacity: var(--aura-gradient, 0);
+  pointer-events: none;
+  position: absolute;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-bg__unicorn {
+    display: none;
+  }
+}
+
+/* Fallback estático se Unicorn não carregar */
+.hub-static-bg {
+  background:
+    radial-gradient(ellipse 110% 78% at 30% -14%, rgba(184, 200, 232, 0.05), transparent 58%),
+    radial-gradient(
+      ellipse 95% 70% at 50% 116%,
+      color-mix(in srgb, var(--ui-accent, var(--accent)) 11%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(180deg, #12151b 0, var(--bg-solid, #0e1014) 44%, #0b0d10 100%);
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  z-index: -1;
+}
+
+.hub-static-bg::after {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  content: '';
+  inset: 0;
+  opacity: 0.025;
+  position: absolute;
+}
+
+/* —— Superfícies glass do material —— */
+.hub-theme .csb {
+  background: color-mix(in srgb, var(--bg-solid) 82%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom-color: color-mix(in srgb, var(--ui-accent) 12%, rgb(255 255 255 / 0.08));
+}
+
+.hub-theme .csb__brand {
+  color: var(--text);
+}
+
+.hub-theme .step-card,
+.hub-theme .folder-option {
+  background: linear-gradient(0deg, rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.03)),
+    rgb(8 8 18 / 0.62);
+  border-color: color-mix(in srgb, var(--ui-accent) 22%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.hub-theme .step-card__link {
+  color: var(--on-accent);
+  background: linear-gradient(135deg, var(--ui-accent-dark), var(--ui-accent));
+}
+
+.hub-theme .step-card__link:hover {
+  background: var(--ui-accent-dark);
+}
+
+.hub-theme .code-block__row {
+  background: rgba(var(--editor-200), 0.92);
+  border: 1px solid var(--line-2);
+}
+
+.hub-theme .code-block__code {
+  color: rgb(var(--text-100));
+  font-family: var(--font-mono);
+}
+
+.hub-theme .prompt-content {
+  color: rgb(var(--text-100));
+}
+
+.hub-theme .prompt-pill {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.hub-theme .skip-link:focus {
+  background: var(--ui-accent);
+  color: var(--on-accent);
+}
+
+.hub-theme .site-footer {
+  border-top-color: var(--line);
+}

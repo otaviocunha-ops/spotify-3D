@@ -1,0 +1,262 @@
+---
+const socialLinks = [
+  { href: 'https://www.linkedin.com/company/asimov-academy/', icon: 'mdi:linkedin', label: 'LinkedIn' },
+  { href: 'https://www.instagram.com/asimov.academy/', icon: 'mdi:instagram', label: 'Instagram' },
+  { href: 'https://github.com/asimov-academy', icon: 'mdi:github', label: 'GitHub' },
+  { href: 'https://www.tiktok.com/@asimov.academy', icon: 'simple-icons:tiktok', label: 'TikTok' },
+  { href: 'https://twitter.com/asimovacademy', icon: 'simple-icons:x', label: 'X' },
+  { href: 'https://www.youtube.com/c/AsimovAcademy', icon: 'mdi:youtube', label: 'YouTube' },
+];
+
+const platformLinks = [
+  { href: 'https://asimov.academy/cursos/', label: 'Lista de cursos', external: true },
+  { href: 'https://hub.asimov.academy/blog/', label: 'Blog', external: true },
+  { href: 'https://hub.asimov.academy/tutoriais/', label: 'Tutoriais', external: true },
+];
+
+const aboutLinks = [
+  { href: 'https://hub.asimov.academy/sobre/', label: 'Sobre nós', external: true },
+  { href: 'https://asimov.academy/manifesto-programacao-para-nao-programadores/', label: 'Manifesto Asimov', external: true },
+  { href: 'https://www.linkedin.com/jobs/search/?keywords=Asimov%20Academy', label: 'Trabalhe Conosco', external: true },
+  { href: 'https://asimov.academy/misc/empresas/', label: 'Para empresas', external: true },
+  { href: 'https://hub.asimov.academy/politica-de-privacidade', label: 'Política de privacidade', external: true },
+  { href: 'https://hub.asimov.academy/termos-de-uso/', label: 'Termos de uso', external: true },
+  { href: 'https://asimov.academy/misc/work/empresas/', label: 'Contrate nossos alunos', external: true },
+];
+
+const supportLinks = [
+  { href: 'https://api.whatsapp.com/send?phone=555196253887', label: 'Contato', external: true },
+  { href: 'https://asimov.academy/misc/contatos-oficiais/', label: 'Números Oficiais', external: true },
+];
+---
+
+<footer class="site-footer" aria-labelledby="site-footer-title">
+  <div class="site-footer__watermark" aria-hidden="true">ASIMOV</div>
+  <div class="site-footer__inner">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <h2 id="site-footer-title" class="sr-only">Rodapé ASIMOV</h2>
+        <a href="https://asimov.academy/" class="site-footer__logo">ASIMOV</a>
+        <p class="site-footer__tagline">A maior escola de programação em Python.</p>
+        <nav class="site-footer__social" aria-label="Redes sociais">
+          <ul class="site-footer__social-list">
+            {socialLinks.map((s) => (
+              <li>
+                <a href={s.href} class="site-footer__social-link" target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+                  <iconify-icon icon={s.icon} width="22" height="22"></iconify-icon>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      <nav class="site-footer__col" aria-label="A plataforma">
+        <h3 class="site-footer__col-title">A plataforma</h3>
+        <ul class="site-footer__links">
+          {platformLinks.map((l) => (
+            <li>
+              <a href={l.href} class="site-footer__link" target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener noreferrer' : undefined}>
+                <span>{l.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="site-footer__col" aria-label="Sobre">
+        <h3 class="site-footer__col-title">Sobre</h3>
+        <ul class="site-footer__links">
+          {aboutLinks.map((l) => (
+            <li>
+              <a href={l.href} class="site-footer__link" target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener noreferrer' : undefined}>
+                <span class="site-footer__link-check" aria-hidden="true">
+                  <iconify-icon icon="mdi:check" width="14" height="14"></iconify-icon>
+                </span>
+                <span>{l.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="site-footer__col" aria-label="Suporte">
+        <h3 class="site-footer__col-title">Suporte</h3>
+        <ul class="site-footer__links">
+          {supportLinks.map((l) => (
+            <li>
+              <a href={l.href} class="site-footer__link" target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener noreferrer' : undefined}>
+                <span>{l.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="site-footer__bar">
+      <p class="site-footer__legal">© 2026 Asimov. Todos os direitos reservados. CNPJ: 41.075.192/0001-82</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    z-index: 10;
+    border-top: 1px solid var(--footer-border);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    background: linear-gradient(#050505eb, #030303fa);
+    margin-top: auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-footer__watermark {
+    letter-spacing: -0.02em;
+    color: #ffffff08;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    font-family: var(--font-serif);
+    font-size: clamp(6rem, 18vw, 11rem);
+    font-weight: 400;
+    line-height: 0.85;
+    position: absolute;
+    bottom: -0.15em;
+    left: 50%;
+    transform: translate(-50%);
+  }
+  .site-footer__inner {
+    z-index: 1;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 2rem;
+    position: relative;
+  }
+  @media (min-width: 768px) {
+    .site-footer__inner {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem 2rem;
+    display: grid;
+  }
+  @media (min-width: 640px) {
+    .site-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .site-footer__grid {
+      grid-template-columns: minmax(220px, 1.35fr) repeat(3, minmax(0, 1fr));
+      gap: 2rem 2.5rem;
+    }
+  }
+  .site-footer__brand {
+    flex-direction: column;
+    gap: 0.875rem;
+    display: flex;
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .site-footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+  .site-footer__logo {
+    letter-spacing: -0.02em;
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: clamp(2.25rem, 5vw, 3rem);
+    font-weight: 400;
+    line-height: 1;
+    text-decoration: none;
+    transition: color 0.2s;
+    display: inline-block;
+  }
+  .site-footer__tagline {
+    max-width: 16rem;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    font-weight: 400;
+    color: var(--footer-tagline);
+    margin: 0;
+  }
+  .site-footer__social-list {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+  }
+  .site-footer__social-link {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--footer-cyan);
+    border-radius: 9999px;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    transition:
+      transform 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+      background 0.25s,
+      color 0.25s;
+    display: inline-flex;
+  }
+  .site-footer__social-link:hover {
+    background: rgba(20, 184, 166, 0.16);
+    transform: translateY(-2px);
+  }
+  .site-footer__col-title {
+    color: var(--footer-title);
+    margin: 0 0 1.125rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .site-footer__links {
+    flex-direction: column;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+  }
+  .site-footer__link {
+    color: var(--footer-text);
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    text-decoration: none;
+    transition: color 0.2s;
+    display: inline-flex;
+  }
+  .site-footer__link:hover {
+    color: var(--footer-title);
+  }
+  .site-footer__link-check {
+    color: rgba(20, 184, 166, 0.45);
+    flex-shrink: 0;
+    margin-top: 0.2em;
+    transition: color 0.2s;
+  }
+  .site-footer__link:hover .site-footer__link-check {
+    color: var(--footer-cyan);
+  }
+  .site-footer__bar {
+    border-top: 1px solid var(--footer-border);
+    text-align: center;
+    margin-top: 2.75rem;
+    padding-top: 1.5rem;
+  }
+  .site-footer__legal {
+    color: rgba(156, 163, 175, 0.85);
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+</style>

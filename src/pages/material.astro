@@ -1,0 +1,137 @@
+---
+import MaterialLayout from '../material/layouts/MaterialLayout.astro';
+import Aula1 from '../material/components/Aula1.astro';
+import Aula2 from '../material/components/Aula2.astro';
+import Aula3 from '../material/components/Aula3.astro';
+import Aula4 from '../material/components/Aula4.astro';
+---
+
+<MaterialLayout
+  title="Materiais — Spotify 3D"
+  description="Materiais, prompts e arquivos das aulas do projeto Spotify 3D."
+  activeLessonId="aula-1"
+>
+  <div id="aula-1" class="lesson-view" data-lesson-container="aula-1">
+    <Aula1 />
+  </div>
+
+  <div id="aula-2" class="lesson-view" data-lesson-container="aula-2" style="display: none;">
+    <Aula2 />
+  </div>
+
+  <div id="aula-3" class="lesson-view" data-lesson-container="aula-3" style="display: none;">
+    <Aula3 />
+  </div>
+
+  <div id="aula-4" class="lesson-view" data-lesson-container="aula-4" style="display: none;">
+    <Aula4 />
+  </div>
+
+  <!-- Fallback para hashes sem conteúdo cadastrado -->
+  <div id="lesson-empty-state" class="lesson-view empty-lesson" style="display: none;">
+    <div class="empty-lesson__container">
+      <span class="empty-lesson__badge">Em Breve</span>
+      <h1 class="empty-lesson__title" id="empty-lesson-title">Conteúdo da Aula</h1>
+      <p class="empty-lesson__desc">
+        O material desta aula estará disponível em breve. Utilize o menu do topo para navegar entre as aulas já
+        publicadas.
+      </p>
+    </div>
+  </div>
+</MaterialLayout>
+
+<style>
+  .lesson-view {
+    width: 100%;
+  }
+
+  .empty-lesson {
+    padding: clamp(4rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .empty-lesson__container {
+    max-width: 46rem;
+    margin: 0 auto;
+    background: var(--cd-cream-card);
+    border: 1px solid var(--cd-line);
+    border-radius: 16px;
+    padding: clamp(2rem, 5vw, 3rem);
+    text-align: center;
+  }
+
+  .empty-lesson__badge {
+    display: inline-flex;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--cd-coral);
+    background: rgba(20, 184, 166, 0.1);
+    border: 1px solid rgba(20, 184, 166, 0.25);
+    margin-bottom: 1rem;
+  }
+
+  .empty-lesson__title {
+    margin: 0 0 1rem;
+    font-size: 1.8rem;
+    color: var(--cd-ink);
+  }
+
+  .empty-lesson__desc {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--cd-ink-soft);
+  }
+</style>
+
+<script>
+  function switchLessonView() {
+    const hash = window.location.hash.replace('#', '');
+    const searchParam = new URLSearchParams(window.location.search).get('lesson');
+    const activeId = hash || searchParam || 'aula-1';
+
+    const registeredLessons = document.querySelectorAll('[data-lesson-container]');
+    let foundMatch = false;
+
+    registeredLessons.forEach((el) => {
+      const lessonId = (el as HTMLElement).dataset.lessonContainer;
+      if (lessonId === activeId) {
+        (el as HTMLElement).style.display = 'block';
+        foundMatch = true;
+      } else {
+        (el as HTMLElement).style.display = 'none';
+      }
+    });
+
+    const emptyState = document.getElementById('lesson-empty-state');
+    const emptyTitle = document.getElementById('empty-lesson-title');
+
+    if (!foundMatch && emptyState) {
+      emptyState.style.display = 'block';
+      if (emptyTitle) {
+        emptyTitle.textContent = `Conteúdo em Breve (${activeId})`;
+      }
+    } else if (emptyState) {
+      emptyState.style.display = 'none';
+    }
+
+    document.querySelectorAll('.csb__lesson').forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      if (href.endsWith(`#${activeId}`) || href.includes(`lesson=${activeId}`)) {
+        link.classList.add('is-active');
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.classList.remove('is-active');
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  window.addEventListener('hashchange', switchLessonView);
+  window.addEventListener('popstate', switchLessonView);
+  document.addEventListener('DOMContentLoaded', switchLessonView);
+  document.addEventListener('astro:page-load', switchLessonView);
+  switchLessonView();
+</script>

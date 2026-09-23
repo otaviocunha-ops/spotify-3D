@@ -1,0 +1,62 @@
+---
+import PromptSection from './PromptSection.astro';
+import { sections } from '../data/prompt-sections';
+
+const mySections = sections.filter((s) =>
+  ['s4-tela-detalhe', 's5-player-ipod', 's6-fio-verlet'].includes(s.id)
+);
+---
+
+<section class="lesson">
+  <div class="lesson__container lesson__container--wide">
+    <header class="lesson__head">
+      <span class="lesson__badge">Materiais · Aula 3</span>
+      <h1 class="lesson__title">Modo Detalhe, Player iPod & Fio Verlet</h1>
+      <p class="lesson__intro">
+        Modo de inspeção 360° da fita cassete, navegação na playlist de músicas, construção do player skeumórfico estilo iPod e física de cabo flexível em SVG conectando WebGL ao DOM.
+      </p>
+    </header>
+
+    <PromptSection sections={mySections} />
+  </div>
+</section>
+
+<style>
+  .lesson__container--wide {
+    max-width: 58rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 3.5vw, 2.5rem);
+  }
+
+  .lesson__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--cd-coral);
+    background: rgba(20, 184, 166, 0.1);
+    border: 1px solid rgba(20, 184, 166, 0.3);
+    margin-bottom: 0.85rem;
+  }
+
+  .lesson__title {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-brand);
+    font-size: clamp(2rem, 4vw, 2.85rem);
+    letter-spacing: -0.02em;
+    color: var(--cd-ink);
+    line-height: 1.15;
+  }
+
+  .lesson__intro {
+    margin: 0 0 2rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--cd-ink-soft);
+  }
+</style>

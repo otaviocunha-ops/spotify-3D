@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import '../styles/hub-theme.css';
+import CourseSidebar from '../components/CourseSidebar.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeLessonId?: string;
+}
+
+const {
+  title = 'Materiais — Spotify 3D',
+  description = 'Materiais, prompts e arquivos das aulas do projeto Spotify 3D.',
+  activeLessonId = 'aula-1',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR" style="font-size: 16px;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#0e1014" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon-asimov.png" type="image/png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Aura / Unicorn Studio (mesmo pipeline do Hub Asimov) -->
+    <link rel="preconnect" href="https://assets.unicorn.studio" />
+    <link rel="preconnect" href="https://storage.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Voltaire&display=swap"
+      rel="stylesheet"
+    />
+
+    <script defer src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+    <script
+      src="https://hub.asimov.academy/wp-content/themes/hubasimov/vendor/unicornstudio/script.js"
+      async
+    ></script>
+  </head>
+  <body class="cd-page hub-theme dark">
+    <div class="app-bg" aria-hidden="true"></div>
+
+    <div
+      class="aura-bg"
+      aria-hidden="true"
+      data-unicorn-src="https://hub.asimov.academy/wp-content/themes/hubasimov/vendor/unicornstudio/script.js"
+      style="--aura-darken: 0.85; --aura-gradient: 0.2; --accent-overlay-glow-mid-1: 29vh; --accent-overlay-glow-mid-2: 56vh; --accent-overlay-glow-fade-end: 80vh; --accent-overlay-top-lighten: 0.1; --accent-overlay-top-mix: 6%; --accent-overlay-top-lift: 0.016;"
+    >
+      <div
+        class="aura-bg__unicorn"
+        data-alpha-mask="100"
+        style="filter: hue-rotate(-132deg) saturate(93%) brightness(0.96);"
+      >
+        <div class="aura-bg__project" data-us-project="ILgOO23w4wEyPQOKyLO4"></div>
+      </div>
+      <div class="aura-bg__hue-tint" style="background: rgb(20, 184, 83);"></div>
+      <div class="aura-bg__darken"></div>
+      <div class="aura-bg__accent-gradient"></div>
+    </div>
+
+    <a href="#conteudo" class="sr-only skip-link">Ir para o conteúdo</a>
+    <div class="docs-shell hub-shell">
+      <CourseSidebar
+        activeLessonId={activeLessonId}
+        basePath="/material"
+        brandHref="/material"
+      />
+      <div class="docs-main">
+        <main id="conteudo" class="docs-main__content">
+          <slot />
+        </main>
+        <SiteFooter />
+      </div>
+    </div>
+
+    <script is:inline>
+      (function initAura() {
+        function tryInit() {
+          const US = window.UnicornStudio;
+          if (!US || typeof US.init !== 'function') return false;
+          US.init().catch(function () {});
+          return true;
+        }
+        if (tryInit()) return;
+        let tries = 0;
+        const id = setInterval(function () {
+          tries += 1;
+          if (tryInit() || tries > 40) clearInterval(id);
+        }, 250);
+      })();
+    </script>
+  </body>
+</html>

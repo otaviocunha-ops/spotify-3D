@@ -1,0 +1,62 @@
+---
+import PromptSection from './PromptSection.astro';
+import { sections } from '../data/prompt-sections';
+
+const mySections = sections.filter((s) =>
+  ['s7-background-fluted', 's8-esfera-solaris'].includes(s.id)
+);
+---
+
+<section class="lesson">
+  <div class="lesson__container lesson__container--wide">
+    <header class="lesson__head">
+      <span class="lesson__badge">Materiais · Aula 4</span>
+      <h1 class="lesson__title">Fundo Fluted Veil & Esfera Solaris</h1>
+      <p class="lesson__intro">
+        Extração dinâmica de paleta cromática via Canvas, shader GLSL de vidro canelado em tela cheia (*Fluted Veil*) e visualizador de áudio esférico reativo com Web Audio API e ruído simplex.
+      </p>
+    </header>
+
+    <PromptSection sections={mySections} />
+  </div>
+</section>
+
+<style>
+  .lesson__container--wide {
+    max-width: 58rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 3.5vw, 2.5rem);
+  }
+
+  .lesson__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--cd-coral);
+    background: rgba(20, 184, 166, 0.1);
+    border: 1px solid rgba(20, 184, 166, 0.3);
+    margin-bottom: 0.85rem;
+  }
+
+  .lesson__title {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-brand);
+    font-size: clamp(2rem, 4vw, 2.85rem);
+    letter-spacing: -0.02em;
+    color: var(--cd-ink);
+    line-height: 1.15;
+  }
+
+  .lesson__intro {
+    margin: 0 0 2rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--cd-ink-soft);
+  }
+</style>

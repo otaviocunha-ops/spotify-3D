@@ -1,0 +1,241 @@
+---
+---
+
+<section class="lesson">
+  <div class="lesson__container">
+    <header class="lesson__head">
+      <span class="lesson__badge">Materiais · Aula 1</span>
+      <h1 class="lesson__title">Materiais do projeto</h1>
+      <p class="lesson__intro">
+        O material e os prompts foram organizados nas <strong>Aulas 2 a 4</strong> — utilize o menu no topo para navegar entre as aulas já publicadas.
+      </p>
+    </header>
+
+    <div class="mat-toolbar">
+      <a
+        class="mat-toolbar__link mat-toolbar__link--primary"
+        href="/downloads/spotify-3d-materiais.zip"
+        download="spotify-3d-materiais.zip"
+      >
+        <iconify-icon icon="solar:download-minimalistic-linear" width="18" height="18" aria-hidden="true"></iconify-icon>
+        Baixar arquivos do projeto (.ZIP)
+      </a>
+
+      <div class="mat-toolbar__info">
+        <iconify-icon icon="solar:info-circle-linear" width="16" height="16" aria-hidden="true"></iconify-icon>
+        <span>Inclui todas as 8 capas em alta resolução e faixas de áudio MP3</span>
+      </div>
+    </div>
+
+    <!-- Guia de navegação entre as aulas -->
+    <div class="lesson-roadmap">
+      <h3 class="lesson-roadmap__title">Distribuição do Conteúdo no Curso</h3>
+      <div class="lesson-roadmap__grid">
+        <a href="/material#aula-2" class="roadmap-card">
+          <div class="roadmap-card__tag">Aula 2</div>
+          <h4 class="roadmap-card__title">Fundação, Modelo 3D & Tela de Coleção</h4>
+          <p class="roadmap-card__desc">Contrato canônico, setup em Astro, modelagem da fita cassete em Three.js e pilha vertical 3D.</p>
+        </a>
+
+        <a href="/material#aula-3" class="roadmap-card">
+          <div class="roadmap-card__tag">Aula 3</div>
+          <h4 class="roadmap-card__title">Modo Detalhe, Player iPod & Fio Verlet</h4>
+          <p class="roadmap-card__desc">Foco na fita com rotação livre, carcaça skeumórfica do iPod e cabo de física flexível no DOM.</p>
+        </a>
+
+        <a href="/material#aula-4" class="roadmap-card">
+          <div class="roadmap-card__tag">Aula 4</div>
+          <h4 class="roadmap-card__title">Fundo Fluted Veil & Esfera Solaris</h4>
+          <p class="roadmap-card__desc">Shader GLSL de vidro canelado reativo à paleta da capa e visualizador esférico com Web Audio API.</p>
+        </a>
+      </div>
+    </div>
+
+    <div class="mat-notice">
+      <div class="mat-notice__icon">
+        <iconify-icon icon="solar:shield-warning-linear" width="20" height="20" aria-hidden="true"></iconify-icon>
+      </div>
+      <div class="mat-notice__content">
+        <h4 class="mat-notice__title">Atenção aos Assets e Cores</h4>
+        <p class="mat-notice__desc">
+          O projeto utiliza as imagens de capa em <code>public/covers/</code> para calcular dinamicamente a paleta cromática via Canvas (gerando o efeito de brilho e as 7 cores do shader de fundo). Certifique-se de extrair o pacote de arquivos para que a pasta <code>public/covers/</code> e os áudios em <code>public/audio/</code> estejam disponíveis.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lesson__container {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2.5rem);
+  }
+
+  .lesson__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--cd-coral);
+    background: rgba(20, 184, 166, 0.1);
+    border: 1px solid rgba(20, 184, 166, 0.3);
+    margin-bottom: 0.85rem;
+  }
+
+  .lesson__title {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-brand);
+    font-size: clamp(2.2rem, 4.5vw, 3rem);
+    letter-spacing: -0.02em;
+    color: var(--cd-ink);
+    line-height: 1.15;
+  }
+
+  .lesson__intro {
+    margin: 0 0 2rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--cd-ink-soft);
+  }
+
+  .mat-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .mat-toolbar__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .mat-toolbar__link--primary {
+    color: var(--on-accent, #0a1212);
+    background: linear-gradient(135deg, var(--ui-accent-light), var(--ui-accent));
+    box-shadow: 0 4px 18px rgba(20, 184, 166, 0.3);
+  }
+
+  .mat-toolbar__link--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(20, 184, 166, 0.45);
+  }
+
+  .mat-toolbar__info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--cd-ink-muted);
+  }
+
+  .lesson-roadmap {
+    margin-bottom: 2.5rem;
+  }
+
+  .lesson-roadmap__title {
+    font: 700 12px/1 var(--font-sans);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cd-ink-muted);
+    margin: 0 0 1rem;
+  }
+
+  .lesson-roadmap__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+
+  .roadmap-card {
+    display: block;
+    padding: 1.25rem;
+    border-radius: 14px;
+    background: linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03)), rgba(14, 16, 20, 0.6);
+    border: 1px solid var(--cd-line);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .roadmap-card:hover {
+    border-color: rgba(20, 184, 166, 0.5);
+    background: rgba(20, 184, 166, 0.05);
+    transform: translateY(-2px);
+  }
+
+  .roadmap-card__tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--cd-coral);
+    margin-bottom: 0.5rem;
+  }
+
+  .roadmap-card__title {
+    margin: 0 0 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--cd-ink);
+    line-height: 1.35;
+  }
+
+  .roadmap-card__desc {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--cd-ink-muted);
+  }
+
+  .mat-notice {
+    display: flex;
+    gap: 0.85rem;
+    padding: 1.15rem 1.35rem;
+    border-radius: 12px;
+    background: rgba(20, 184, 166, 0.05);
+    border: 1px solid rgba(20, 184, 166, 0.2);
+  }
+
+  .mat-notice__icon {
+    color: var(--cd-coral);
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .mat-notice__title {
+    margin: 0 0 0.35rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--cd-ink);
+  }
+
+  .mat-notice__desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--cd-ink-soft);
+  }
+
+  .mat-notice__desc code {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.15rem 0.35rem;
+    border-radius: 4px;
+  }
+</style>

@@ -1,5 +1,5 @@
 {
-  "name": "spotify3d",
+  "name": "spotify-3d",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -12,7 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.2.9"
+    "astro": "^7.2.6",
+    "three": "^0.185.1"
   },
   "allowScripts": {
     "esbuild": true

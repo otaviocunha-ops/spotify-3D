@@ -1,0 +1,57 @@
+---
+interface Props {
+  label?: string;
+  command: string;
+  multiline?: boolean;
+}
+
+const { label, command, multiline = false } = Astro.props;
+---
+
+<div class:list={['code-block', { 'code-block--multiline': multiline }]}>
+  {label && <span class="code-block__label">{label}</span>}
+  <div class="code-block__row">
+    <pre class="code-block__code" data-command>{command}</pre>
+    <button class="code-block__copy" type="button" data-copy-command>
+      <iconify-icon icon="solar:copy-linear" width="16" height="16"></iconify-icon>
+    </button>
+  </div>
+</div>
+
+
+<script>
+  function initCodeCopyButtons() {
+    document.querySelectorAll('[data-copy-command]').forEach((button) => {
+      if ((button as HTMLElement).dataset.bound === '1') return;
+      (button as HTMLElement).dataset.bound = '1';
+
+      button.addEventListener('click', async () => {
+        const codeEl = button.closest('.code-block__row')?.querySelector<HTMLElement>('[data-command]');
+        const text = codeEl?.innerText ?? '';
+        const icon = button.querySelector('iconify-icon');
+
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          textarea.remove();
+        }
+
+        button.classList.add('is-copied');
+        icon?.setAttribute('icon', 'solar:check-read-linear');
+
+        window.setTimeout(() => {
+          button.classList.remove('is-copied');
+          icon?.setAttribute('icon', 'solar:copy-linear');
+        }, 1800);
+      });
+    });
+  }
+
+  initCodeCopyButtons();
+  document.addEventListener('astro:page-load', initCodeCopyButtons);
+</script>

@@ -1,0 +1,456 @@
+---
+import { tabs } from '../data/modules';
+
+interface Props {
+  activeLessonId?: string;
+  basePath?: string;
+  brandHref?: string;
+}
+
+const {
+  activeLessonId = 'aula-1',
+  basePath = '/material',
+  brandHref = basePath,
+} = Astro.props;
+
+const footerLinks = [
+  { href: '/', label: 'Voltar ao site', icon: 'solar:arrow-left-linear' },
+];
+
+// Link do arquivo ZIP de materiais do Spotify 3D (ou substitua por URL externa do Drive/S3)
+const courseFilesHref = '/downloads/spotify-3d-materiais.zip';
+---
+
+<header class="csb" data-course-sidebar aria-label="Navegação dos materiais">
+  <div class="csb__inner">
+    <a class="csb__brand" href={brandHref} aria-label="ASIMOV — Materiais">
+      <span class="csb__logo">ASIMOV</span>
+    </a>
+
+    <button
+      class="csb-toggle"
+      type="button"
+      data-sidebar-toggle
+      aria-label="Abrir menu de aulas"
+      aria-expanded="false"
+      aria-controls="csb-panel"
+    >
+      <iconify-icon icon="solar:hamburger-menu-linear" width="20" height="20" data-icon-open></iconify-icon>
+      <iconify-icon icon="solar:close-linear" width="20" height="20" data-icon-close hidden></iconify-icon>
+    </button>
+
+    <div class="csb__panel" id="csb-panel" data-sidebar-panel>
+      <nav class="csb__nav" aria-label="Aulas">
+        <ul class="csb__tabs">
+          {tabs.map((tab) => (
+            <li>
+              <a
+                class:list={['csb__lesson', { 'is-active': tab.id === activeLessonId }]}
+                href={`${basePath}#${tab.id}`}
+                aria-current={tab.id === activeLessonId ? 'page' : undefined}
+              >
+                {tab.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <ul class="csb__footer-list">
+        <li>
+          <a
+            class="csb__footer-link csb__download"
+            href={courseFilesHref}
+            download="spotify-3d-materiais.zip"
+          >
+            <iconify-icon icon="solar:download-minimalistic-linear" width="16" height="16" aria-hidden="true"></iconify-icon>
+            <span>Baixar arquivos</span>
+          </a>
+        </li>
+        {footerLinks.map((link) => (
+          <li>
+            <a
+              class="csb__footer-link"
+              href={link.href}
+              aria-label={link.label}
+              title={link.label}
+              target={link.href.startsWith('http') ? '_blank' : undefined}
+              rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            >
+              <iconify-icon icon={link.icon} width="16" height="16" aria-hidden="true"></iconify-icon>
+              <span>{link.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="csb-backdrop" data-sidebar-backdrop hidden></div>
+
+<style>
+  .csb {
+    --csb-height: 4.25rem;
+
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 40;
+    min-height: var(--csb-height);
+    background: var(--cd-cream);
+    border-bottom: 1px solid var(--cd-line);
+    color: var(--cd-ink-muted);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .csb__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+    min-height: var(--csb-height);
+    max-width: 100rem;
+    margin: 0 auto;
+    padding: 0.6rem 1.25rem;
+  }
+
+  .csb__brand {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    flex: none;
+    min-width: 0;
+    text-decoration: none;
+  }
+
+  .csb__logo {
+    letter-spacing: -0.02em;
+    color: var(--cd-ink);
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    font-weight: 400;
+    line-height: 1;
+    transition: color 0.18s ease;
+  }
+
+  .csb__brand:hover .csb__logo {
+    color: var(--cd-ink-soft);
+  }
+
+  .csb__panel {
+    display: contents;
+  }
+
+  .csb__nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .csb__tabs,
+  .csb__footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .csb__tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.1rem;
+  }
+
+  .csb__lesson {
+    position: relative;
+    display: block;
+    padding: 0.5rem 0.7rem;
+    border-radius: 10px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--cd-ink-soft);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color 0.18s ease,
+      background 0.18s ease;
+  }
+
+  .csb__lesson:hover {
+    color: var(--cd-ink);
+    background: var(--cd-hover);
+  }
+
+  .csb__lesson.is-active {
+    color: var(--cd-ink);
+    background: var(--cd-hover);
+  }
+
+  .csb__lesson.is-active::after {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-left: 0.5rem;
+    border-radius: 50%;
+    background: var(--cd-coral);
+    vertical-align: middle;
+  }
+
+  .csb__footer-list {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    flex: none;
+    gap: 0.4rem;
+  }
+
+  .csb__footer-link {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--cd-line);
+    border-radius: 10px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--cd-ink-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color 0.18s ease,
+      background 0.18s ease,
+      border-color 0.18s ease;
+  }
+
+  .csb__footer-link:hover {
+    color: var(--cd-ink);
+    background: var(--cd-hover);
+  }
+
+  .csb__footer-link iconify-icon {
+    color: var(--cd-coral);
+  }
+
+  .csb__download {
+    color: var(--cd-ink);
+    font-weight: 600;
+    background: rgba(20, 184, 166, 0.1);
+    border-color: rgba(20, 184, 166, 0.35);
+  }
+
+  .csb__download:hover {
+    background: rgba(20, 184, 166, 0.18);
+    border-color: rgba(20, 184, 166, 0.55);
+  }
+
+  .csb-toggle {
+    display: none;
+  }
+
+  .csb-backdrop {
+    display: none;
+  }
+
+  @media (max-width: 1400px) and (min-width: 1025px) {
+    .csb__footer-link:not(.csb__download) {
+      padding: 0.45rem;
+    }
+
+    .csb__footer-link:not(.csb__download) span {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .csb {
+      --csb-height: 3.75rem;
+    }
+
+    .csb__inner {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0 1rem;
+    }
+
+    .csb-toggle {
+      display: grid;
+      place-items: center;
+      flex: none;
+      margin-left: auto;
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid var(--cd-line);
+      border-radius: 10px;
+      background: var(--cd-cream-card);
+      color: var(--cd-ink);
+      cursor: pointer;
+    }
+
+    .csb__panel {
+      display: flex;
+      position: fixed;
+      inset: var(--csb-height) 0 auto 0;
+      z-index: 39;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      max-height: calc(100vh - var(--csb-height));
+      overflow-y: auto;
+      background: var(--cd-cream);
+      border-bottom: 1px solid var(--cd-line);
+      box-shadow: 0 20px 45px -28px rgba(31, 30, 29, 0.45);
+      padding: 0.75rem 1rem 1.25rem;
+      transform: translateY(-8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 0.18s ease,
+        transform 0.18s ease,
+        visibility 0.18s;
+    }
+
+    .csb__panel.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .csb__nav {
+      position: static;
+      transform: none;
+      display: block;
+      width: 100%;
+    }
+
+    .csb__tabs {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.15rem;
+    }
+
+    .csb__lesson {
+      width: 100%;
+    }
+
+    .csb__footer-list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.15rem;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--cd-line);
+    }
+
+    .csb__footer-link {
+      width: 100%;
+    }
+
+    .csb-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      background: rgba(31, 30, 29, 0.28);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .csb-backdrop[hidden] {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  function initCourseSidebar() {
+    const header = document.querySelector<HTMLElement>('[data-course-sidebar]');
+    const toggle = document.querySelector<HTMLButtonElement>('[data-sidebar-toggle]');
+    const panel = document.querySelector<HTMLElement>('[data-sidebar-panel]');
+    const backdrop = document.querySelector<HTMLElement>('[data-sidebar-backdrop]');
+    const openIcon = toggle?.querySelector<HTMLElement>('[data-icon-open]');
+    const closeIcon = toggle?.querySelector<HTMLElement>('[data-icon-close]');
+
+    if (!header || !panel) return;
+
+    const setMobileOpen = (open: boolean) => {
+      panel.classList.toggle('is-open', open);
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Fechar menu de aulas' : 'Abrir menu de aulas');
+      }
+      if (backdrop) backdrop.hidden = !open;
+      if (openIcon) openIcon.hidden = open;
+      if (closeIcon) closeIcon.hidden = !open;
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+
+    if (toggle && toggle.dataset.bound !== '1') {
+      toggle.dataset.bound = '1';
+      toggle.addEventListener('click', () => {
+        setMobileOpen(!panel.classList.contains('is-open'));
+      });
+    }
+
+    if (backdrop && backdrop.dataset.bound !== '1') {
+      backdrop.dataset.bound = '1';
+      backdrop.addEventListener('click', () => {
+        setMobileOpen(false);
+      });
+    }
+
+    if (document.body.dataset.csbBound !== '1') {
+      document.body.dataset.csbBound = '1';
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          setMobileOpen(false);
+        }
+      });
+    }
+
+    header.querySelectorAll<HTMLAnchorElement>('.csb__lesson').forEach((link) => {
+      if (link.dataset.bound === '1') return;
+      link.dataset.bound = '1';
+      link.addEventListener('click', () => {
+        setMobileOpen(false);
+      });
+    });
+  }
+
+  function initHeaderHeightSync() {
+    const header = document.querySelector<HTMLElement>('[data-course-sidebar]');
+    const shell = document.querySelector<HTMLElement>('.docs-shell');
+    if (!header || !shell || shell.dataset.csbHeightBound === '1') return;
+    shell.dataset.csbHeightBound = '1';
+
+    const updateHeight = () => {
+      shell.style.setProperty('--docs-header-height', `${header.offsetHeight}px`);
+    };
+
+    updateHeight();
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(updateHeight).observe(header);
+    } else {
+      window.addEventListener('resize', updateHeight);
+    }
+  }
+
+  initCourseSidebar();
+  initHeaderHeightSync();
+  document.addEventListener('astro:page-load', () => {
+    initCourseSidebar();
+    initHeaderHeightSync();
+  });
+</script>

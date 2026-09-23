@@ -4,6 +4,7 @@ Uma estante 3D para organizar e ouvir uma coleção musical local. A interface u
 
 ## Como adicionar um álbum
 
+
 1. Coloque a capa quadrada em `public/covers/`.
 2. Coloque os arquivos de áudio em `public/audio/<id-do-album>/`.
 3. Adicione o álbum em `src/data/albums.json`.
